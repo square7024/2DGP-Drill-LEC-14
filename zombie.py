@@ -39,7 +39,9 @@ class Zombie:
         self.arrow = Arrow()
         game_world.add_object(self.arrow, 2)
 
-        # 여기를 채우시오.
+        self.t = 0.0
+        self.sx, self.sy = self.x, self.y # start x, y
+        self.distance = math.sqrt((self.arrow.x - self.x) ** 2 + (self.arrow.y - self.y) ** 2)
 
 
     def get_bb(self):
@@ -49,8 +51,16 @@ class Zombie:
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
 
-        # 여기를 채우시오.
-
+        if self.t < 1.0:
+            self.t += game_framework.frame_time * RUN_SPEED_PPS / self.distance
+            self.x = (1 - self.t) * self.sx + self.t * self.arrow.x
+            self.y = (1 - self.t) * self.sy + self.t * self.arrow.y
+        else:
+            self.x, self.y = self.arrow.x, self.arrow.y
+            self.t = 0.0
+            self.arrow.reset_position()
+            self.sx, self.sy = self.x, self.y
+            # self.distance = math.sqrt((self.arrow.x - self.x) ** 2 + (self.arrow.y - self.y) ** 2)
 
 
     def draw(self):

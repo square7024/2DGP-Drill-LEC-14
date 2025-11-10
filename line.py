@@ -1,5 +1,6 @@
 import turtle
 import random
+import math
 
 
 def stop():
@@ -51,12 +52,32 @@ def draw_point(p):
 
 
 def draw_line(p1, p2):
-    # 여기를 채우시오.
-    pass
+    # draw_big_point(p1)
+    # draw_big_point(p2)
+
+    x1, y1 = p1
+    x2, y2 = p2
+
+    k = 0.65
+    b = 100
+    a = b * k
+
+    # t = 0.0 ~ 1.0
+    for i in range(0, 1300, 2):
+        t = i / 10
+        x = (a - b) * math.cos(t) + b * math.cos(t * (k - 1))
+        y = (a - b) * math.sin(t) - b * math.sin(t * (k - 1))
+        # x = (1 - t) * x1 + t * x2
+        # y = (1 - t) * y1 + t * y2
+        draw_point((x, y))
+
+    # draw_point(p2)              # 마지막 점 찍기
 
 
 prepare_turtle_canvas()
 
-# 여기를 채우시오.
+p1 = (-100, -100)
+p2 = (200, 300)
+draw_line(p1, p2)
 
 turtle.done()

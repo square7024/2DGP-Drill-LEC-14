@@ -33,8 +33,8 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
-    zombie = Zombie()
-    game_world.add_object(zombie, 1)
+    zombies = [Zombie() for _ in range(10)]
+    game_world.add_objects(zombies, 1)
 
 
 
